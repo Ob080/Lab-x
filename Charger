@@ -1,0 +1,25 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Same parameters (assume fully charged to V initially)
+R = 1000          # Ohms
+C = 1e-6          # Farads
+V_initial = 5     # Initial voltage on capacitor
+tau = R * C
+
+t = np.linspace(0, 5 * tau, 1000)
+
+# Voltage during discharging
+Vc_discharge = V_initial * np.exp(-t / tau)
+
+# Plot
+plt.figure(figsize=(10, 6))
+plt.plot(t * 1000, Vc_discharge, label='Vc(t) = V e^(-t/RC)', color='orange')
+plt.xlabel('Time (ms)')
+plt.ylabel('Voltage across Capacitor (V)')
+plt.title('RC Circuit - Capacitor Discharging Curve (R=1kΩ, C=1μF, V_initial=5V)')
+plt.grid(True)
+plt.legend()
+plt.show()
+
+print(f"Time constant τ = {tau} seconds ({tau*1000:.2f} ms)")
